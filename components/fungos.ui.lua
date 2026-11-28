@@ -14,12 +14,13 @@
 --   fungos.ui/card
 --   fungos.ui/empty
 --   fungos.ui/list-row
+--   fungos.ui/header
 
 local ui = require("fungos.ui")
 
 local M = {
   name = "fungos.ui",
-  version = "0.1.0",
+  version = "0.2.0",
   theme = {},
 }
 
@@ -120,6 +121,47 @@ M.components = {
       title_size = props.title_size,
       detail_size = props.detail_size,
     })
+  end,
+
+  ["fungos.ui/header"] = function(_, props)
+    props = props or {}
+    local id = id_of("header", props)
+    local desktops = props.desktops or {}
+    local children = {
+      ui.action_button(id .. "-home", props.home_label or "Mycelium", {
+        variant = "quiet",
+        action = props.home_action or "desktop-home",
+        size = props.size or "small",
+      }),
+    }
+    for index, desktop in ipairs(desktops) do
+      if index > (props.max_desktops or 6) then break end
+      local current = desktop.id == props.active
+      children[#children + 1] = ui.action_button(
+        id .. "-desktop-" .. index,
+        (desktop.name or desktop.id or "Desktop") .. (current and " ·" or ""),
+        {
+          variant = current and "primary" or "quiet",
+          action = (props.desktop_action or "desktop-select") .. ":" .. tostring(desktop.id or ""),
+          size = props.size or "small",
+          description = current and "Current Desktop" or "Switch Desktop",
+        }
+      )
+    end
+    children[#children + 1] = ui.spacer(id .. "-spacer", { flex_grow = 1 })
+    children[#children + 1] = ui.action_button(id .. "-account", props.account or "Account", {
+      variant = "quiet",
+      action = props.account_action or "account-menu",
+      size = props.size or "small",
+      description = props.role or "Account and settings",
+    })
+    return ui.row(id, {
+      gap = props.gap or 6,
+      padding = props.padding or { left = 12, right = 12, top = 6, bottom = 6 },
+      width = props.width,
+      height = props.height,
+      align_items = "center",
+    }, children)
   end,
 
   ["fungos.ui/list-row"] = function(_, props, children)
