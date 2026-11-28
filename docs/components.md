@@ -12,7 +12,15 @@ fungos.ui/field
 fungos.ui/card
 fungos.ui/empty
 fungos.ui/list-row
+fungos.ui/header
 ```
+
+`fungos.ui/header` is the native representation of the shared global header:
+brand/home, authorized Desktop actions, a spacer, and an account action. It
+takes `desktops = {{id=..., name=...}}`, `active`, `account`, `role`, and each
+action name. It renders only the desktops passed by the host; the host remains
+the authority that resolves and grants the selected Desktop. Its web sibling is
+`spores/shared-ui` (`fungos_shared_ui`).
 
 Use with `tend`:
 
